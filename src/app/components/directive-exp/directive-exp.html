@@ -1,1 +1,48 @@
-<p>directive-exp works!</p>
+<div class="row">
+  <div class="col-3">
+    <div class="p-4" [ngClass]="divClassName">Div 1</div>
+  </div>
+  <div class="col-3">
+    <div class="p-3" [ngClass]="isChecked ? 'bg-info' : 'bg-warning'">Div 2</div>
+  </div>
+  <div class="col-3">
+    Product Code
+    <input
+      type="text"
+      [(ngModel)]="num1"
+      class="form-control"
+      placeholder="Enter a Product Code with 5 digits"
+    />
+    <h3 [ngClass]="num1.length > 5 ? 'text-danger' : 'text-success'">
+      {{ num1.length > 5 ? 'Prod Id is Invalid' : 'Prod Id is valid' }}
+    </h3>
+  </div>
+</div>
+<hr />
+
+<div class="row">
+  <div class="col-3">
+    <button class="btn btn-success" (click)="addDiv1Class('bg-success')">Success</button>
+    <button class="btn btn-danger" (click)="addDiv1Class('bg-danger')">Danger</button>
+  </div>
+  <div class="col-3">
+    <input type="checkbox" [checked]="isChecked" (click)="isChecked = !isChecked" /> Is Checked
+    {{ isChecked }}
+  </div>
+</div>
+<hr />
+<div class="row">
+  <div class="col-3" [ngStyle]="{ 'background-color': inputColor }">Div 3</div>
+  <div class="col-3"></div>
+  <div class="col-3" [ngStyle]="div4Style">div 4</div>
+</div>
+<div class="row">
+  <div class="col-3">
+    <input type="color" [(ngModel)]="inputColor" />
+  </div>
+  <div class="col-3"></div>
+  <div class="col-3">
+    <button class="btn btn-primary" (click)="changeShape('circle')">Circle</button>
+    <button class="btn btn-success" (click)="changeShape('square')">Square</button>
+  </div>
+</div>

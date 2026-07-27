@@ -1,0 +1,108 @@
+<div class="row">
+  <div class="col-3">
+    @if (isDivVisible) {
+      <div class="bg-primary p-4">div 1</div>
+    }
+  </div>
+  <div class="col-3">
+    <input type="checkbox" [(ngModel)]="isOffer" /> Is Offer Code Available
+    @if (isOffer) {
+      <input type="text" placeholder="Enter Offer Code" />
+    } @else {
+      <p>No offer code needed</p>
+    }
+  </div>
+  <div class="col-3">
+    Order Status
+    <select [(ngModel)]="orderStatus">
+      <option value="new">New</option>
+      <option value="inprogress">In Progress</option>
+      <option value="completed">Completed</option>
+      <option value="failed">Failed</option>
+    </select>
+  </div>
+  <div class="col-3">
+    @if (orderStatus == 'new') {
+      <p>Order Placed</p>
+    } @else if (orderStatus == 'inprogress') {
+      <p>Order in progress</p>
+    } @else if (orderStatus == 'completed') {
+      <p>Order completed</p>
+    } @else {
+      <p>Order failed</p>
+    }
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-3">
+    <button class="btn btn-warning" (click)="toggleDivVisibility()">Toggle</button>
+  </div>
+</div>
+<hr />
+<div class="row">
+  <div class="col-3">
+    <ul>
+      @for (city of cityList; track $index) {
+        <li>{{ city }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="col-3">
+    <ul>
+      @for (city of cityList; track $index) {
+        <button class="btn btn-success mx-2 mt-2">{{ city }}</button>
+      }
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="col3">
+    City
+    <select [(ngModel)]="city">
+      <option value="" disabled>-- Select a city --</option>
+      @for (city of cityList; track $index) {
+        <option value="{{ city }}">{{ city }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-3">City: {{ city }}</div>
+</div>
+<div class="row">
+  <div class="col-3">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track $index) {
+          <tr>
+            <td>{{ student.fname }}</td>
+            <td>{{ student.lname }}</td>
+            <td>{{ student.age }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+<hr />
+<div class="row">
+  @for (student of students; track $index) {
+    <div class="col-3 mb-5 p-3">
+      <div class="card bg-light">
+        <div class="card-body">
+          <h4 class="card-title">{{ student.fname }}</h4>
+          <p class="card-text">{{ student.lname }}</p>
+          <a href="#" class="card-link">Edit</a>
+          <a href="#" class="card-link">Delete</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>
