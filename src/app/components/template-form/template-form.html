@@ -1,0 +1,159 @@
+<div class="row">
+  <div class="col-8">
+    <div class="card">
+      <div class="card-header bg-warning">Company List</div>
+      <div class="card-body"></div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="card">
+      <div class="card-header bg-warning">New Company</div>
+      <div class="card-body">
+        <!-- company-form.component.html -->
+        <div class="container mt-4">
+          <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+              <h4 class="mb-0">Company Registration</h4>
+            </div>
+            <div class="card-body">
+              <form #companyForm="ngForm">
+                <!-- Row 1: Company Name & Phone -->
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="companyName" class="form-label fw-bold">Company Name *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="companyName"
+                      [(ngModel)]="companyObj.companyName"
+                      #companyName="ngModel"
+                      required
+                      minlength="3"
+                      placeholder="Enter company name"
+                    />
+                    <!-- {{ companyName.errors | json }} will print the validation errors for
+                    the company name field. To use the json pipe, you should import JsonPipe 
+                    from '@angular/common' -->
+                    @if (companyName.errors?.['required'] && companyName.touched) {
+                      <span class="text-danger small mt-1">Company name is required</span>
+                    }
+                    @if (companyName.errors?.['minlength'] && companyName.touched) {
+                      <span class="text-danger small mt-1">
+                        Company name must be at least 3 characters long
+                      </span>
+                    }
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="phone" class="form-label fw-bold">Phone</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      name="phone"
+                      [(ngModel)]="companyObj.phone"
+                      #phone="ngModel"
+                      pattern="^[0-9]{10}$"
+                      placeholder="Enter phone number"
+                    />
+                    @if (phone.errors?.['pattern'] && phone.touched) {
+                      <span class="text-danger small mt-1"
+                        >Enter a valid 10-digit phone number</span
+                      >
+                    }
+                  </div>
+                </div>
+
+                <!-- Row 2: PIN Code & Address Line 1 -->
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="pinCode" class="form-label fw-bold">PIN Code</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="pinCode"
+                      (ngModelChange)="onPinChange()"
+                      [(ngModel)]="companyObj.pinCode"
+                      #pinCode="ngModel"
+                      pattern="^[0-9]{6}$"
+                      placeholder="Enter 6-digit PIN code"
+                    />
+                    @if (pinCode.errors?.['pattern'] && pinCode.touched) {
+                      <span class="text-danger small mt-1">Enter a valid 6-digit PIN code</span>
+                    }
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="addressLine1" class="form-label fw-bold">Address Line 1 *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="addressLine1"
+                      [(ngModel)]="companyObj.address.addressLine1"
+                      #addressLine1="ngModel"
+                      required
+                      placeholder="Enter address line 1"
+                    />
+                    @if (addressLine1.errors?.['required'] && addressLine1.touched) {
+                      <span class="text-danger small mt-1">Address line 1 is required</span>
+                    }
+                  </div>
+                </div>
+
+                <!-- Row 3: Address Line 2 & City -->
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="addressLine2" class="form-label fw-bold">Address Line 2</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="addressLine2"
+                      [(ngModel)]="companyObj.address.addressLine2"
+                      placeholder="Enter address line 2 (optional)"
+                    />
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="city" class="form-label fw-bold">City *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="city"
+                      [(ngModel)]="companyObj.address.city"
+                      #city="ngModel"
+                      required
+                      placeholder="Enter city name"
+                    />
+                    @if (city.errors?.['required'] && city.touched) {
+                      <span class="text-danger small mt-1">City is required</span>
+                    }
+                  </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="row mt-4">
+                  <div class="col-12 d-flex gap-2">
+                    <button
+                      type="button"
+                      (click)="onSaveCompany(companyForm)"
+                      class="btn btn-success px-4"
+                      [disabled]="companyForm.invalid"
+                    >
+                      <i class="bi bi-save me-1"></i> Save
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary px-4"
+                      (click)="resetForm(companyForm)"
+                    >
+                      <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
