@@ -1,0 +1,35 @@
+<div class="row">
+  <div class="col-3">
+    {{ name }}
+  </div>
+  <div class="col-3">
+    {{ mobileNumber() }}
+  </div>
+  <div class="col-3">
+    {{ counter() }}
+  </div>
+  <div class="col-3">
+    <ul>
+      @for (city of cityList(); track $index) {
+        <li>{{ city }}</li>
+      }
+    </ul>
+  </div>
+  <div class="row">
+    <div class="col-3">
+      <button (click)="updateName('Jane Smith')">Update Name</button>
+    </div>
+    <div class="col-3">
+      <button (click)="updateMobileNumber('987-654-3210')">Update Mobile Number</button>
+    </div>
+    <div class="col-3">
+      <button (click)="counter.set(0)">Reset</button>
+      <button (click)="incrementCounter()">+</button>
+      <button (click)="decrementCounter()">-</button>
+    </div>
+    <div class="col-3">
+      <input type="text" #newCityInput placeholder="Enter a new city" />
+      <button (click)="addCity(newCityInput.value); newCityInput.value = ''">Add City</button>
+    </div>
+  </div>
+</div>
