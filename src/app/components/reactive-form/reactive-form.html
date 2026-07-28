@@ -1,0 +1,137 @@
+<div class="container-fluid mt-1">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header bg-primary">Customer List</div>
+        <div class="card-body"></div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">User Registration</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="userForm">
+            <div class="row">
+              <!-- Username -->
+              <div class="col-md-6 mb-3">
+                <label for="userName" class="form-label">Username</label>
+                <input
+                  formControlName="userName"
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="
+                    userForm.get('userName')?.invalid && userForm.get('userName')?.touched
+                  "
+                  id="userName"
+                  placeholder="Enter Username"
+                />
+                @if (userForm.get('userName')?.invalid && userForm.get('userName')?.touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (userForm.get('userName')?.hasError('required')) {
+                      <span>Username is required.</span>
+                    } @else if (userForm.get('userName')?.hasError('minlength')) {
+                      <span>Username must be at least 6 characters.</span>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- Full Name -->
+              <div class="col-md-6 mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input
+                  formControlName="fullName"
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="
+                    userForm.get('fullName')?.invalid && userForm.get('fullName')?.touched
+                  "
+                  id="fullName"
+                  placeholder="Enter Full Name"
+                />
+                @if (userForm.get('fullName')?.invalid && userForm.get('fullName')?.touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (userForm.get('fullName')?.hasError('required')) {
+                      <span>Full name is required.</span>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6 mb-3">
+                <label for="emailId" class="form-label">Email Address</label>
+                <input
+                  formControlName="emailId"
+                  type="email"
+                  class="form-control"
+                  [class.is-invalid]="
+                    userForm.get('emailId')?.invalid && userForm.get('emailId')?.touched
+                  "
+                  id="emailId"
+                  placeholder="Enter Email Address"
+                />
+                @if (userForm.get('emailId')?.invalid && userForm.get('emailId')?.touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (userForm.get('emailId')?.hasError('required')) {
+                      <span>Email address is required.</span>
+                    } @else if (userForm.get('emailId')?.hasError('email')) {
+                      <span>Please enter a valid email address.</span>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- Password -->
+              <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input
+                  formControlName="password"
+                  type="password"
+                  class="form-control"
+                  [class.is-invalid]="
+                    userForm.get('password')?.invalid && userForm.get('password')?.touched
+                  "
+                  id="password"
+                  placeholder="Enter Password"
+                />
+                @if (userForm.get('password')?.invalid && userForm.get('password')?.touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (userForm.get('password')?.hasError('required')) {
+                      <span>Password is required.</span>
+                    } @else if (userForm.get('password')?.hasError('minlength')) {
+                      <span>Password must be at least 6 characters.</span>
+                    } @else if (userForm.get('password')?.hasError('pattern')) {
+                      <span
+                        >Password must contain at least one uppercase letter, one lowercase letter,
+                        one number, and one special character.</span
+                      >
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="row mt-3">
+              <div class="col text-end">
+                <button type="reset" class="btn btn-secondary me-2">Reset</button>
+                <button
+                  type="button"
+                  [disabled]="userForm.invalid"
+                  class="btn btn-primary"
+                  (click)="saveUser()"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
